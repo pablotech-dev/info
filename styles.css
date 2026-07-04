@@ -325,7 +325,7 @@ p { color: var(--text-muted); margin-bottom: 20px; font-size: 1.1rem; }
 }
 
 /* ==========================================================================
-   WHATSAPP FLOTANTE
+   WHATSAPP FLOTANTE (Con animación de pulso)
    ========================================================================== */
 .whatsapp-float {
   position: fixed;
@@ -338,9 +338,35 @@ p { color: var(--text-muted); margin-bottom: 20px; font-size: 1.1rem; }
   font-weight: 600;
   box-shadow: 0 4px 15px rgba(0,0,0,0.3);
   z-index: 1000;
+  /* Vinculamos la animación: dura 2 segundos y se repite infinitamente */
+  animation: whatsapp-pulse 2s infinite;
+  transition: var(--transition);
+
+  /* Nuevas líneas para alinear el SVG y el texto */
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.whatsapp-float:hover { transform: scale(1.05); color: white; }
+.whatsapp-float:hover {
+  transform: scale(1.05);
+  color: white;
+  /* Pausa la animación cuando el usuario pasa el ratón por encima */
+  animation-play-state: paused; 
+}
+
+/* Definición del efecto de pulso usando el sombreado */
+@keyframes whatsapp-pulse {
+  0% {
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4), 0 0 0 0 rgba(37, 211, 102, 0.7);
+  }
+  70% {
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4), 0 0 0 15px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4), 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
 
 /* ==========================================================================
    MENÚ HAMBURGUESA
