@@ -435,3 +435,12 @@ p { color: var(--text-muted); margin-bottom: 20px; font-size: 1.1rem; }
     text-align: center;
   }
 }
+
+/* Estilos para las imágenes reales del portafolio */
+.portfolio-img {
+  width: 100%;
+  height: 220px;       /* Fuerza a que todas tengan la misma altura */
+  object-fit: cover;   /* Hace que la imagen se recorte de forma elegante sin deformarse */
+  object-position: top;/* Prioriza que se vea la parte de arriba de la landing */
+  display: block;
+}
